@@ -108,24 +108,24 @@
 
 ## 技術架構
 
-- 後端：Go 1.27.4
+- 後端：Go 1.27.5
 - 桌面框架：Wails v3.1.0（CLI、Go module 與 `@wailsio/runtime` 使用相同版本）
 - 前端：React／React DOM 19.3.1、TypeScript 7.0.2、esbuild 0.28.2（由 Go 依 `build/tools/go.mod` 編譯）
 - 語法著色：PrismJS
 - Markdown：Marked + DOMPurify
 
-Wails 3.1.0 的相依套件與建置驗證請見 [CycloneDX SBOM](docs/validation/wails-3.1.0-source.cdx.json) 與 [驗證結果](docs/validation/wails-3.1.0-verification.json)。CSV 預覽初版的 Windows 測試另見 [CSV 驗證紀錄](docs/validation/csv-preview-verification.json)。
+Go 1.27.5、DOMPurify 3.5.1 與 Wails 建置相依的 [CycloneDX SBOM](docs/validation/go-1.27.5-source.cdx.json) 和 [驗證結果](docs/validation/go-1.27.5-verification.json) 記錄了 2026-12-15 的修補與檢查範圍。歷史紀錄包含 [Wails 3.1.0 升級驗證](docs/validation/wails-3.1.0-verification.json) 與 [CSV 預覽初版的 Windows 測試](docs/validation/csv-preview-verification.json)。
 
 ## 開發環境需求
 
-- Go 1.27.4（`go.mod` 已固定最低版本；較舊的 Go 在 `GOTOOLCHAIN=auto` 時會自動下載所需工具鏈）
+- Go 1.27.5（`go.mod` 已固定最低版本，較舊的 Go 在 `GOTOOLCHAIN=auto` 時會自動下載所需工具鏈）
 - Node.js 20.x 自 20.19.0 起，或 22.12.0 以上。此次 macOS 打包使用 Node.js 24.15.0、npm 11.12.1。
 - macOS 需有 Xcode Command Line Tools 或含命令列工具的 Xcode，可用 `xcode-select -p` 確認。
 - 專案鎖定的 Wails v3.1.0 CLI（由下方入口建置）
 - Windows 平台需安裝 WebView2 Runtime
 - 產生 Windows 安裝檔另需 [NSIS 3](https://nsis.sourceforge.io/Download)
 
-Wails CLI 由 `build/tools/go.mod`、`go.sum` 鎖定，透過下列入口以 Go 1.27.4 建置並執行；同時固定已修補的建置工具依賴，無須安裝全域 Wails CLI：
+Wails CLI 與建置相依由 `build/tools/go.mod`、`go.sum` 鎖定。以下指令以 Go 1.27.5 建置並執行 CLI，無須全域安裝。
 
 ```powershell
 node build/wails.mjs version

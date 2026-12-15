@@ -12,7 +12,7 @@
 - 作為使用者，我希望能從檔案右鍵選單開啟既有檔案，並在編輯原文時預覽 Markdown、SVG 或 CSV。
 
 ## 技術棧
-- Go 1.27.4、Wails 3.1.0、React 19.3.1、TypeScript 7.0.2、esbuild 0.28.2。Go 應用、Wails CLI 與前端 runtime 在建置時核對版本。
+- Go 1.27.5、Wails 3.1.0、React 19.3.1、TypeScript 7.0.2、esbuild 0.28.2。Go 應用、Wails CLI 與前端 runtime 在建置時核對版本。
 - 已有交付格式為 Windows amd64 的 NSIS 安裝檔，以及 macOS arm64 的 App 與本機 DMG。Linux 仍是目標平台，目前 Task 只有打包提示。
 
 ## 指令

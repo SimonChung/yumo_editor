@@ -1,0 +1,99 @@
+{
+  "verifiedAt": "2026-12-15T02:56:42.675121+00:00",
+  "platform": "macOS arm64",
+  "baseCommit": "99f3f40248304d857086d4f6d27204848caa0f8a",
+  "scope": "Pre-commit dependency checks on the local build. No release packages were replaced.",
+  "manifestSha256": {
+    "go.mod": "1c3d3657cbf2d82a3b0f19f9b566a9c7d3d0d0e036dd430488181a787b7c06a6",
+    "go.sum": "05f27157c5c94aba7f783bd064a97dc35177ccb771f2c6b5973394adf2c4d737",
+    "build/tools/go.mod": "33008f51911990e0f73e3252ccde342b08c1ff3ab360887acf6c32a186f06a0f",
+    "build/tools/go.sum": "603487627e0f6125a2a47ecf0f76f156fb10ac80b4d91e2af2f92c6b1613c803",
+    "frontend/package.json": "e6d44cba0348e04f4bcd04fe039abbb164dcea26434592f922a4c0e7afbe2024",
+    "frontend/package-lock.json": "5272e13a049e4aefa897a2609ad107d50e260ea48977f21ee01e0042bd1e986c"
+  },
+  "manifestCoverage": {
+    "go.mod": 9,
+    "build/tools/go.mod": 136,
+    "frontend/package-lock.json": 33
+  },
+  "sourceSBOM": {
+    "file": "go-1.27.5-source.cdx.json",
+    "sha256": "00d93f26571de56e6ca5f41cd248edc6b6a5b9420d5282ceb1c458207657ae72"
+  },
+  "tools": {
+    "go": "1.27.5",
+    "trivy": "0.76.2",
+    "trivyDbUpdatedAt": "2026-12-15T01:13:46.649904606Z",
+    "cyclonedx-gomod": "v1.12.0",
+    "govulncheck": "v1.9.0",
+    "goDbUpdatedAt": "2026-12-11T21:51:05Z",
+    "npm": "12.2.3"
+  },
+  "changes": [
+    "Go 1.27.5 and x/net v0.64.0 address the Go binary scan findings.",
+    "Both Go modules use the same anchore/ar revision as nFPM v2.49.2 for GHSA-8r27-mm5g-38ww. The Wails CLI still uses nFPM v2.44.1.",
+    "DOMPurify 3.5.1 addresses GHSA-hrxw-jjj6-2g2j and GHSA-qm7q-q8h9-jg8q."
+  ],
+  "trivyFindingsByScope": {
+    "source": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "app-modules": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "tools-modules": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "app": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "wails": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "esbuild": {
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  },
+  "npmAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "binaries": {
+    "app": {
+      "sha256": "0a1e7fba5220068fde9df2a1c2f18511e048d91fb9d572b5e28071a713bd3426",
+      "verifiedGoPackagesIncludingMainAndStd": 5,
+      "govulncheckFindings": 0
+    },
+    "wails": {
+      "sha256": "266a8a3a2df8c826da91d468029ced6605384588f7c56172ddd63fc603e2c687",
+      "verifiedGoPackagesIncludingMainAndStd": 129,
+      "govulncheckFindings": 0
+    },
+    "esbuild": {
+      "sha256": "de39e33db2eb7982a0fa8229ac6edfce41dc0bf72acfdc7d1e79fed89b5a4c8a",
+      "verifiedGoPackagesIncludingMainAndStd": 3,
+      "govulncheckFindings": 0
+    }
+  },
+  "verification": [
+    "go mod verify and go mod tidy -diff for the app and build/tools",
+    "go build, test, race and vet for the app, plus the replacement ar package tests",
+    "npm ci, npm run build and task build with generated Wails bindings",
+    "Local Markdown smoke test with Marked and DOMPurify in headless Chrome",
+    "Source manifest coverage and Go binary module versions checked after applying replacements.",
+    "The tools module SBOM was generated from identical go.mod and go.sum files with a package-only doc.go in a temporary directory so the generator could identify the main module."
+  ],
+  "limitations": [
+    "The macOS linker warned about newer object files than the deployment target. Older macOS versions, Windows and Linux were not run."
+  ]
+}
